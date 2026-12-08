@@ -65,8 +65,8 @@ shader_parameter/cirrus_absorption = 2.0
 shader_parameter/cirrus_sky_tint_fade = 0.5
 shader_parameter/cirrus_size = 1.0
 shader_parameter/cirrus_uv = Vector2(0.16, 0.11)
-shader_parameter/cirrus_position1 = Vector2(0.19607575, 0.19607575)
-shader_parameter/cirrus_position2 = Vector2(0.19607575, 0.19607575)
+shader_parameter/cirrus_position1 = Vector2(0.11300226, 0.11300226)
+shader_parameter/cirrus_position2 = Vector2(0.11300226, 0.11300226)
 shader_parameter/cirrus_texture = ExtResource("3_0pu0u")
 shader_parameter/cumulus_visible = true
 shader_parameter/cumulus_intensity = 0.6
@@ -76,7 +76,7 @@ shader_parameter/cumulus_absorption = 2.0
 shader_parameter/cumulus_noise_freq = 2.7
 shader_parameter/cumulus_sky_tint_fade = 0.0
 shader_parameter/cumulus_size = 0.5
-shader_parameter/cumulus_position = Vector2(0.98020977, 0.98020977)
+shader_parameter/cumulus_position = Vector2(0.5649473, 0.5649473)
 shader_parameter/cumulus_texture = ExtResource("4_rkdkn")
 shader_parameter/cumulus_partial_mie_phase = Vector3(0.957564, 1.042436, 0.412)
 shader_parameter/cumulus_mie_intensity = 1.0
@@ -96,7 +96,6 @@ background_mode = 2
 sky = SubResource("Sky_0no3e")
 ambient_light_source = 3
 ambient_light_color = Color(0.75855124, 0.66286063, 0.6149106, 1)
-ambient_light_sky_contribution = 0.77700514
 reflected_light_source = 2
 tonemap_mode = 3
 tonemap_white = 6.0
@@ -108,6 +107,8 @@ size = Vector3(100, 1, 100)
 
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_bqt2v"]
 data = PackedVector3Array(-50, 0.5, 50, 50, 0.5, 50, -50, -0.5, 50, 50, 0.5, 50, 50, -0.5, 50, -50, -0.5, 50, 50, 0.5, -50, -50, 0.5, -50, 50, -0.5, -50, -50, 0.5, -50, -50, -0.5, -50, 50, -0.5, -50, 50, 0.5, 50, 50, 0.5, -50, 50, -0.5, 50, 50, 0.5, -50, 50, -0.5, -50, 50, -0.5, 50, -50, 0.5, -50, -50, 0.5, 50, -50, -0.5, -50, -50, 0.5, 50, -50, -0.5, 50, -50, -0.5, -50, 50, 0.5, 50, -50, 0.5, 50, 50, 0.5, -50, -50, 0.5, 50, -50, 0.5, -50, 50, 0.5, -50, -50, -0.5, 50, 50, -0.5, 50, -50, -0.5, -50, 50, -0.5, 50, 50, -0.5, -50, -50, -0.5, -50)
+
+[sub_resource type="VoxelMesherTransvoxel" id="VoxelMesherTransvoxel_bqt2v"]
 
 [node name="Mainscene" type="Node3D" unique_id=1590850549]
 
@@ -147,10 +148,14 @@ editor_time_enabled = false
 game_time_enabled = false
 dome_path = NodePath("../SkyDome")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1176011579]
+[node name="Terrain" type="MeshInstance3D" parent="." unique_id=1176011579]
+visible = false
 mesh = SubResource("BoxMesh_pw3fk")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D" unique_id=864698709]
+[node name="StaticBody3D" type="StaticBody3D" parent="Terrain" unique_id=864698709]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D" unique_id=767341799]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Terrain/StaticBody3D" unique_id=767341799]
 shape = SubResource("ConcavePolygonShape3D_bqt2v")
+
+[node name="VoxelTerrain" type="VoxelTerrain" parent="." unique_id=1210288313]
+mesher = SubResource("VoxelMesherTransvoxel_bqt2v")
